@@ -1,1 +1,1 @@
-{"name":"@cc-relay-forge/server-control","version":"0.1.0","type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@cc-relay-forge/protocol":"0.1.0","@cc-relay-forge/server-scheduler":"0.1.0","@cc-relay-forge/server-storage":"0.1.0"}}
+{"name":"@bastion-cc/server-control","version":"0.1.0","type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@bastion-cc/protocol":"0.1.0","@bastion-cc/server-scheduler":"0.1.0","@bastion-cc/server-storage":"0.1.0"}}

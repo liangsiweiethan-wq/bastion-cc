@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only, redacted Telegram notifier for CC Relay Forge sessions."""
+"""Read-only, redacted Telegram notifier for BastionCC sessions."""
 
 from __future__ import annotations
 
@@ -215,7 +215,7 @@ def poll_once(
 
 
 def main() -> None:
-    database = Path(setting("CCRF_DB", "/srv/cc-relay-forge/state/sessions.sqlite"))
+    database = Path(setting("CCRF_DB", "/srv/bastion-cc/state/sessions.sqlite"))
     state_file = Path(setting("CCRF_NOTIFY_STATE", "/var/lib/ccrf-notify/state.json"))
     minimum = float(setting("MIN_RUN_SECONDS", "15"))
     poll_seconds = float(setting("POLL_SECONDS", "2"))

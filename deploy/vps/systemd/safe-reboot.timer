@@ -1,5 +1,5 @@
 [Unit]
-Description=Run the CC Relay Forge safe reboot gate daily
+Description=Run the BastionCC safe reboot gate daily
 
 [Timer]
 OnCalendar=*-*-* 04:00:00 Asia/Shanghai

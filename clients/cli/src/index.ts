@@ -262,7 +262,7 @@ export async function runCliRemote(argv: readonly string[], client: HttpCliClien
 
 function usageText(): string {
   return [
-    "BastionCC (cc-relay-forge) CLI",
+    "BastionCC CLI",
     "",
     "Usage:",
     "  bastioncc [--url URL] [--json] <command> [...args]",

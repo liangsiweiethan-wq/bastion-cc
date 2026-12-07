@@ -1,5 +1,5 @@
 [Unit]
-Description=CC Relay Forge safe scheduled reboot gate
+Description=BastionCC safe scheduled reboot gate
 After=docker.service
 Requires=docker.service
 

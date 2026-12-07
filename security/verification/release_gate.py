@@ -13,7 +13,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-ALLOWED_IDENTITIES = {("CC Relay Forge", "noreply@example.invalid")}
+ALLOWED_IDENTITIES = {
+    ("CC Relay Forge", "noreply@example.invalid"),
+    ("liangsiweiethan-wq", "277657358+liangsiweiethan-wq@users.noreply.github.com"),
+}
 EXEMPT_HIDDEN_NAMES = {".gitignore", ".editorconfig"}
 EXEMPT_HIDDEN_DIRS = {".github"}
 SKIP_DIRS = {".git", "__pycache__", "node_modules", "dist"}

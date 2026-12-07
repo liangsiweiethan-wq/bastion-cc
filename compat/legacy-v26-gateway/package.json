@@ -1,5 +1,5 @@
 {
-  "name": "@cc-relay-forge/legacy-v26-gateway",
+  "name": "@bastion-cc/legacy-v26-gateway",
   "version": "0.1.0",
   "type": "module",
   "exports": {".": "./src/index.ts"}

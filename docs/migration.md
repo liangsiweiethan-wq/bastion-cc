@@ -21,4 +21,4 @@ Rollback changes routing to the legacy service. It must never overwrite events p
 
 ## Private shadow configuration
 
-Use `deploy/migration/cc-relay-forge-shadow.env.example` as a private overlay. The first run should allow only a non-critical session, keep the legacy database read-only, disable dual writes, compare redacted metadata, and roll back on any mismatch or unsupported operation. Do not place real session IDs, database paths, domains or credentials in Git.
+Use `deploy/migration/bastion-cc-shadow.env.example` as a private overlay. The first run should allow only a non-critical session, keep the legacy database read-only, disable dual writes, compare redacted metadata, and roll back on any mismatch or unsupported operation. Do not place real session IDs, database paths, domains or credentials in Git.

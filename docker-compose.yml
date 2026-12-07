@@ -1,5 +1,5 @@
 services:
-  cc-relay-forge:
+  bastion-cc:
     build: .
     user: "1000:1000"
     read_only: true
@@ -27,5 +27,5 @@ services:
       retries: 3
       start_period: 10s
     volumes:
-      - /srv/cc-relay-forge:/data
+      - /srv/bastion-cc:/data
     restart: unless-stopped

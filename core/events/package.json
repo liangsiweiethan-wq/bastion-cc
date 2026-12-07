@@ -1,5 +1,5 @@
 {
-  "name": "@cc-relay-forge/events",
+  "name": "@bastion-cc/events",
   "version": "0.1.0",
   "type": "module",
   "exports": {

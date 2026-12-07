@@ -45,12 +45,11 @@ test("E2E socket server serves Web UI assets, enforces pairing lockout, and pers
       assert.equal(cssRes.status, 200);
       assert.match(cssRes.headers.get("content-type") ?? "", /text\/css/);
 
-      const jsRes = await fetch(`${base}/app.js`);
-      assert.equal(jsRes.status, 200);
-      assert.match(jsRes.headers.get("content-type") ?? "", /text\/javascript/);
-
-      const webJsRes = await fetch(`${base}/web/app.js`);
-      assert.equal(webJsRes.status, 200);
+      for (const jsPath of ["/app.js", "/web/app.js", "/api.js", "/web/api.js", "/render.js", "/web/render.js"]) {
+        const jsRes = await fetch(`${base}${jsPath}`);
+        assert.equal(jsRes.status, 200);
+        assert.match(jsRes.headers.get("content-type") ?? "", /text\/javascript/);
+      }
 
       const favRes = await fetch(`${base}/favicon.ico`);
       assert.equal(favRes.status, 204);

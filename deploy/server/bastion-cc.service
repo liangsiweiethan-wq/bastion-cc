@@ -1,5 +1,5 @@
 [Unit]
-Description=CC Relay Forge Control Server
+Description=BastionCC Control Server
 After=network-online.target
 Wants=network-online.target
 
@@ -7,16 +7,16 @@ Wants=network-online.target
 Type=simple
 User=1000
 Group=1000
-WorkingDirectory=/opt/cc-relay-forge
-EnvironmentFile=/etc/cc-relay-forge/server.env
-ExecStart=/usr/bin/node /opt/cc-relay-forge/scripts/start-server.mjs
+WorkingDirectory=/opt/bastion-cc
+EnvironmentFile=/etc/bastion-cc/server.env
+ExecStart=/usr/bin/node /opt/bastion-cc/scripts/start-server.mjs
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=read-only
-ReadWritePaths=/var/lib/cc-relay-forge
+ReadWritePaths=/var/lib/bastion-cc
 
 [Install]
 WantedBy=multi-user.target

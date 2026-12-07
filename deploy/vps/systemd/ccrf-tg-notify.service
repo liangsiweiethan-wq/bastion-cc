@@ -1,5 +1,5 @@
 [Unit]
-Description=CC Relay Forge redacted session notifier
+Description=BastionCC redacted session notifier
 After=docker.service
 Requires=docker.service
 
@@ -11,7 +11,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadOnlyPaths=/srv/cc-relay-forge/state/sessions.sqlite
+ReadOnlyPaths=/srv/bastion-cc/state/sessions.sqlite
 ReadWritePaths=/var/lib/ccrf-notify
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 EnvironmentFile=/etc/ccrf-notify.env

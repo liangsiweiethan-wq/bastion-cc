@@ -1,4 +1,4 @@
-# Server (`BastionCC` / `@cc-relay-forge`)
+# Server (`BastionCC` / `@bastion-cc`)
 
 The server packages own the single-user control plane running inside the operator's trusted bastion host:
 

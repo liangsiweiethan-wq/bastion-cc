@@ -8,7 +8,7 @@ import { ControlPlane } from "../../server/control/src/index.ts";
 import { SqliteEventStore } from "../../server/storage/src/index.ts";
 
 test("SQLite event store preserves event idempotency and cursor order", () => {
-  const directory = mkdtempSync(join(tmpdir(), "cc-relay-forge-sqlite-"));
+  const directory = mkdtempSync(join(tmpdir(), "bastion-cc-sqlite-"));
   const filename = join(directory, "events.sqlite");
   const store = new SqliteEventStore(filename);
   try {
@@ -52,7 +52,7 @@ test("SQLite event store preserves event idempotency and cursor order", () => {
 });
 
 test("ControlPlane hydrates sessions, runs, leases, and output sequences from SqliteEventStore on restart", () => {
-  const directory = mkdtempSync(join(tmpdir(), "cc-relay-forge-hydrate-"));
+  const directory = mkdtempSync(join(tmpdir(), "bastion-cc-hydrate-"));
   const filename = join(directory, "events.sqlite");
   try {
     const firstStore = new SqliteEventStore(filename);
@@ -116,7 +116,7 @@ test("ControlPlane hydrates sessions, runs, leases, and output sequences from Sq
 });
 
 test("SqliteEventStore encrypts run bodies at rest, paginates, compacts, and deletes session data", () => {
-  const directory = mkdtempSync(join(tmpdir(), "cc-relay-forge-body-"));
+  const directory = mkdtempSync(join(tmpdir(), "bastion-cc-body-"));
   const filename = join(directory, "events.sqlite");
   const key = createHash("sha256").update("synthetic-body-key").digest();
   try {

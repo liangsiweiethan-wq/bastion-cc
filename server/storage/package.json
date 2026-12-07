@@ -1,1 +1,1 @@
-{"name":"@cc-relay-forge/server-storage","version":"0.1.0","type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@cc-relay-forge/protocol":"0.1.0"}}
+{"name":"@bastion-cc/server-storage","version":"0.1.0","type":"module","exports":{".":"./src/index.ts"},"dependencies":{"@bastion-cc/protocol":"0.1.0"}}

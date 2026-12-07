@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only, fail-closed network acceptance checks for CC Relay Forge deployments."""
+"""Read-only, fail-closed network acceptance checks for BastionCC deployments."""
 
 from __future__ import annotations
 

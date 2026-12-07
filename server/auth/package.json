@@ -1,5 +1,5 @@
 {
-  "name": "@cc-relay-forge/auth",
+  "name": "@bastion-cc/auth",
   "private": true,
   "type": "module",
   "exports": { ".": "./src/index.ts" }

@@ -1,1 +1,1 @@
-{"name":"@cc-relay-forge/server-migration","version":"0.1.0","type":"module","exports":{".":"./src/index.ts"}}
+{"name":"@bastion-cc/server-migration","version":"0.1.0","type":"module","exports":{".":"./src/index.ts"}}

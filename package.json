@@ -1,7 +1,7 @@
 {
-  "name": "cc-relay-forge",
+  "name": "bastion-cc",
   "version": "0.1.0",
-  "description": "BastionCC (cc-relay-forge): self-hosted remote session control plane and prompt-cache-preserving CLI/Web/Desktop workbench for Claude Code.",
+  "description": "BastionCC: self-hosted remote session control plane and prompt-cache-preserving CLI/Web/Desktop workbench for Claude Code.",
   "license": "Apache-2.0",
   "engines": {
     "node": ">=24.0.0"

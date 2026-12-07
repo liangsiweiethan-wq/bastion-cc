@@ -1,5 +1,5 @@
 {
-  "name": "@cc-relay-forge/http",
+  "name": "@bastion-cc/http",
   "private": true,
   "type": "module",
   "exports": {

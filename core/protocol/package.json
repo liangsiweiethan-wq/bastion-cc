@@ -1,5 +1,5 @@
 {
-  "name": "@cc-relay-forge/protocol",
+  "name": "@bastion-cc/protocol",
   "version": "0.1.0",
   "type": "module",
   "exports": {

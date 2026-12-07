@@ -3,7 +3,7 @@
 ## 顺序
 
 1. 在仓库外创建完整回滚归档，并确认权限为 0700/0600。
-2. 部署或升级 `cc-relay-forge` 服务端容器与 systemd 服务，确认健康接口与协议版本。
+2. 部署或升级 `bastion-cc` 服务端容器与 systemd 服务，确认健康接口与协议版本。
 3. 安装 Claude settings.json 和 idle-compaction.json，设置 0600、属主 1000:1000。
 4. 安装 nftables 命名表与 keep-docker drop-in。
 5. 运行 nft -c -f 校验，reload 后检查 Docker NAT、DNS 和 HTTPS 出口。

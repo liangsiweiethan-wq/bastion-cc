@@ -1,5 +1,5 @@
 {
-  "name": "@cc-relay-forge/capabilities",
+  "name": "@bastion-cc/capabilities",
   "version": "0.1.0",
   "type": "module",
   "exports": {

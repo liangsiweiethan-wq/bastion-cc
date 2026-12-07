@@ -1,6 +1,6 @@
 # Similar project review
 
-This review compares public project architecture with the current CC Relay Forge design. It extracts boundaries and operating rules; it does not copy private deployment values or upstream implementation code.
+This review compares public project architecture with the current BastionCC design. It extracts boundaries and operating rules; it does not copy private deployment values or upstream implementation code.
 
 ## Reverse-Tunnel Desktop Workflows
 
@@ -26,7 +26,7 @@ Source: <https://github.com/anomalyco/opencode>
 
 OpenCode makes multiple surfaces clients of a shared server and uses an HTTP API, event stream and SQLite-backed state. This is close to the desired product shape: CLI, web, desktop and IDE surfaces can evolve without duplicating session logic.
 
-**Adopted:** CC Relay Forge now has a real HTTP control entry point, a network client, SQLite event storage and a provider adapter boundary. The event endpoint returns cursor metadata and redacted event metadata.
+**Adopted:** BastionCC now has a real HTTP control entry point, a network client, SQLite event storage and a provider adapter boundary. The event endpoint returns cursor metadata and redacted event metadata.
 
 **Changed:** no UI is forced into the first release, and no provider login is hidden inside the server. The transport is intentionally small until backpressure and reconnect behavior have a measured contract.
 
@@ -52,9 +52,9 @@ Sources:
 ### Architecture Tradeoff: API Reverse Proxy vs. Server Native CLI (`--resume`)
 
 - **Server CLI + API Reverse Proxy (e.g. Magpie API forwarding to local third-party API clients):** Local clients can render a polished GUI, but translating interactive IDE/client prompts through a generic API proxy frequently breaks Anthropic's prompt prefix alignment, drops native tool-use state, bypasses `claude` CLI's session compaction, and forces frequent cache misses (`cache_read_input_tokens` drop), exhausting Pro subscription quotas rapidly.
-- **Server Native `claude` CLI (`--resume`) + Thin Remote Client (CC Relay Forge model):** Keeping the official `claude` CLI resident on the trusted US VPS preserves native session transcripts, built-in compaction, tool schemas, and multi-turn prompt caching via `--resume <session_id>`. Remote CLI (`ccrf chat`), Web Workbench, and Desktop act only as thin authenticated UI/transport surfaces without rewriting model prompts.
+- **Server Native `claude` CLI (`--resume`) + Thin Remote Client (BastionCC model):** Keeping the official `claude` CLI resident on the trusted US VPS preserves native session transcripts, built-in compaction, tool schemas, and multi-turn prompt caching via `--resume <session_id>`. Remote CLI (`bastioncc chat`), Web Workbench, and Desktop act only as thin authenticated UI/transport surfaces without rewriting model prompts.
 
-### Capabilities Adopted into CC Relay Forge
+### Capabilities Adopted into BastionCC
 
 - **From Claude-Cage:** Per-account isolation slots (`accountProfile` / `CLAUDE_CONFIG_DIR`), consistent US locale/timezone fingerprint env (`TZ=America/Los_Angeles`, `LANG=en_US.UTF-8`), fail-closed DNS/SOCKS verification (`network_check.py`), and `GET /v1/cage/status`.
 - **From HAPI:** Hub + Runner separation, short-lived single-use 6-digit pairing codes (`POST /v1/devices/pair-code` + `/v1/devices/redeem-pair`) for ergonomic phone/CLI onboarding alongside scoped tokens, and clear separation between loopback runners and public control APIs.

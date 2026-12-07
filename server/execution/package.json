@@ -1,5 +1,5 @@
 {
-  "name": "@cc-relay-forge/execution",
+  "name": "@bastion-cc/execution",
   "private": true,
   "type": "module",
   "exports": { ".": "./src/index.ts" }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed reboot gate for a small CC Relay Forge VPS."""
+"""Fail-closed reboot gate for a small BastionCC VPS."""
 
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ def claude_busy() -> list[str]:
 
 
 def active_runs() -> list[str]:
-    database = Path(setting("CCRF_DB", "/srv/cc-relay-forge/state/sessions.sqlite"))
+    database = Path(setting("CCRF_DB", "/srv/bastion-cc/state/sessions.sqlite"))
     if not database.exists():
         raise RuntimeError(f"sessions database is missing: {database}")
     uri = f"file:{database}?mode=ro"

@@ -30,8 +30,12 @@ test("full reachable git history contains no personal paths, private keys, non-p
     encoding: "utf8",
   }).trim().split(/\r?\n/).filter(Boolean);
   assert.ok(identities.length >= 1, "expected at least one commit");
+  const ALLOWED_IDENTITY_ROWS = new Set([
+    "CC Relay Forge|noreply@example.invalid|CC Relay Forge|noreply@example.invalid",
+    "liangsiweiethan-wq|277657358+liangsiweiethan-wq@users.noreply.github.com|liangsiweiethan-wq|277657358+liangsiweiethan-wq@users.noreply.github.com",
+  ]);
   for (const row of identities) {
-    assert.equal(row, "CC Relay Forge|noreply@example.invalid|CC Relay Forge|noreply@example.invalid");
+    assert.ok(ALLOWED_IDENTITY_ROWS.has(row), `unexpected git identity row: ${row}`);
   }
 
   const patch = execFileSync("git", ["-C", REPO_ROOT, "log", "--all", "-p"], {
