@@ -3,7 +3,12 @@
 - core/protocol: wire envelope, version negotiation and errors
 - core/events: aggregates, state transitions, replay and snapshots
 - core/capabilities: scopes, leases, revocation and path rules
-- server/control: auth, connections and control stream
+- server/auth: device identity, pairing, token scopes and revocation
+- server/control: session and run lifecycle, approvals, leases and the control stream
+- server/execution: bridges scheduled runs to provider execution
+- server/adapters: provider implementations and mock adapters
+- server/http: REST, server-sent events and Web Workbench assets
+- server/migration: optional read-only legacy database import and verification
 - server/storage: event store, read models and migrations
 - server/scheduler: runs, approvals, cancellation and recovery
 - runner/*: execution adapters and fault injection
